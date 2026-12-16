@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -22,6 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: suvvvv/taskvet@v0.15.0
+      - uses: suvvvv/taskvet@action-pr-comment
         with:
           tasks: tasks/click-*
+          changed-only: true
